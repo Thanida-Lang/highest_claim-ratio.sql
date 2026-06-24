@@ -1,0 +1,13 @@
+### Claim Ratio
+
+SELECTc.customer_id,c.customer_name,
+    COUNT(cl.claim_id) AS total_claims,
+    COUNT(distinct p.policy_id) AS total_policies,
+    COUNT(cl.claim_amount) * 1 / COUNT(DISTINCT p.policy_id) AS claim_ratio,   
+FROM customers c
+JOIN Policies p
+ON c.customer_id = p.customer_id
+LEFT JOIN claims cl 
+ON p.policy_id = cl.policy_id
+GROUP BY c.customer_id, c.customer_name
+ORDER BY claim_ratio DESC;
